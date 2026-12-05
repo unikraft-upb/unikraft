@@ -103,9 +103,9 @@ static inline void __uk_trace_save_arg(char **pbuff,
 }
 
 #define __UK_TRACE_GET_TYPE(arg) (					\
-	__builtin_types_compatible_p(typeof(arg), const char *) *	\
+	__builtin_types_compatible_p(__typeof__(arg), const char *) *	\
 		__UK_TRACE_ARG_STRING +					\
-	__builtin_types_compatible_p(typeof(arg), char *) *		\
+	__builtin_types_compatible_p(__typeof__(arg), char *) *		\
 		__UK_TRACE_ARG_STRING +					\
 	0)
 

@@ -43,7 +43,7 @@
 	({						\
 		unsigned long __sp__ = (sp);		\
 		__sp__ -= sizeof(value);		\
-		*((typeof(value) *) __sp__) = (value);	\
+		*((__typeof__(value) *) __sp__) = (value);	\
 		__sp__;					\
 	})
 

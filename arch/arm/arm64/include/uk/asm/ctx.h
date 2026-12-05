@@ -59,7 +59,7 @@
 		unsigned long __sp__ = (sp);		\
 		__sp__ -= ALIGN_UP(sizeof(value),	\
 				  UKARCH_SP_ALIGN);	\
-		*((typeof(value) *) __sp__) = (value);	\
+		*((__typeof__(value) *) __sp__) = (value);	\
 		__sp__;					\
 	})
 
@@ -67,7 +67,7 @@
 	({						\
 		unsigned long __sp__ = (sp);		\
 		__sp__ -= sizeof(value);		\
-		*((typeof(value) *) __sp__) = (value);	\
+		*((__typeof__(value) *) __sp__) = (value);	\
 		__sp__;					\
 	})
 

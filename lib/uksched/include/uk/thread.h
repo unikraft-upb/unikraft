@@ -699,12 +699,12 @@ void uk_thread_set_wakeup(struct uk_thread *t, __snsec deadline)
 	(*({								\
 		__uptr _curr_tlsp = uk_lcpu_tlsp_get();			\
 		__sptr _offset;						\
-		typeof(variable) *_ref;					\
+		__typeof__(variable) *_ref;				\
 									\
 		UK_ASSERT((thread)->flags & UK_THREADF_UKTLS);		\
 									\
 		_offset = _curr_tlsp - (__uptr) &(variable);		\
-		_ref = (typeof(_ref)) ((thread)->uktlsp - _offset);	\
+		_ref = (__typeof__(_ref)) ((thread)->uktlsp - _offset);	\
 		_ref;							\
 	}))
 
